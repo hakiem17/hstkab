@@ -44,10 +44,10 @@ export default function Header() {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className={`fixed top-0 z-50 w-full transition-colors duration-300 ${
+      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 text-[#0a1628] shadow-md backdrop-blur dark:bg-[#0a1628]/95 dark:text-white dark:shadow-black/40"
-          : "bg-transparent text-white"
+          ? "bg-white/70 text-[#0a1628] shadow-lg shadow-black/5 backdrop-blur-xl border-b border-white/40 dark:bg-[#0a1628]/70 dark:text-white dark:border-white/10 dark:shadow-black/40"
+          : "bg-black/20 text-white backdrop-blur-md border-b border-white/10"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
