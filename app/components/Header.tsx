@@ -2,12 +2,81 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
-// Header transparan di atas hero gelap, jadi putih saat di-scroll,
-// ala Jakarta Smart City. Plus dark mode asli dengan toggle.
+// Header mengikuti susunan menu https://www.jogjaprov.go.id/ :
+// Beranda, Profil, PPID, Informasi dan Berita, Layanan Publik,
+// plus toggle dark mode, bahasa ID, dan tombol Masuk.
+// Isi dropdown disesuaikan ke HST; tautan mengarah ke situs resmi
+// hstkab.go.id sampai halaman dalamnya dibuat.
+const OFFICIAL = "https://hstkab.go.id";
+
+const menus = [
+  { label: "Beranda", href: "#beranda", items: null as null | { label: string; href: string }[] },
+  {
+    label: "Profil",
+    href: "#beranda",
+    items: [
+      { label: "Visi dan Misi", href: OFFICIAL },
+      { label: "Sejarah", href: OFFICIAL },
+      { label: "Lambang Daerah", href: OFFICIAL },
+      { label: "Tugas dan Fungsi", href: OFFICIAL },
+      { label: "Struktur Organisasi", href: OFFICIAL },
+      { label: "Profil Bupati", href: OFFICIAL },
+      { label: "Profil Wakil Bupati", href: OFFICIAL },
+      { label: "Profil Sekretaris Daerah", href: OFFICIAL },
+      { label: "OPD Pemkab HST", href: OFFICIAL },
+    ],
+  },
+  {
+    label: "PPID",
+    href: "#beranda",
+    items: [
+      { label: "Profil PPID", href: OFFICIAL },
+      { label: "Permohonan Informasi", href: OFFICIAL },
+      { label: "Pengajuan Keberatan", href: OFFICIAL },
+      { label: "Informasi Dikecualikan", href: OFFICIAL },
+      { label: "Informasi Berkala", href: OFFICIAL },
+      { label: "Informasi Serta Merta", href: OFFICIAL },
+      { label: "Informasi Setiap Saat", href: OFFICIAL },
+      { label: "Informasi Keuangan Daerah", href: OFFICIAL },
+    ],
+  },
+  {
+    label: "Informasi dan Berita",
+    href: "#berita",
+    items: [
+      { label: "Berita", href: OFFICIAL },
+      { label: "Agenda", href: OFFICIAL },
+      { label: "Pengumuman", href: OFFICIAL },
+      { label: "Direktori Informasi", href: OFFICIAL },
+      { label: "Majalah", href: OFFICIAL },
+      { label: "Galeri", href: OFFICIAL },
+    ],
+  },
+  {
+    label: "Layanan Publik",
+    href: "#program",
+    items: [
+      { label: "Open Data HST", href: "https://opendata.hstkab.go.id" },
+      { label: "SIKENTAS", href: "https://sikentas.hstkab.go.id/" },
+      { label: "Portal Layanan Terintegrasi", href: OFFICIAL },
+      { label: "E-Lapor", href: OFFICIAL },
+      { label: "Kesehatan", href: OFFICIAL },
+      { label: "Pendidikan", href: OFFICIAL },
+      { label: "Kependudukan", href: OFFICIAL },
+      { label: "Sosial", href: OFFICIAL },
+      { label: "Pemerintahan", href: OFFICIAL },
+      { label: "Layanan Satu Data", href: "https://opendata.hstkab.go.id" },
+      { label: "Link Layanan", href: OFFICIAL },
+      { label: "Lapor Hoax", href: OFFICIAL },
+    ],
+  },
+];
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [dark, setDark] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -32,13 +101,6 @@ export default function Header() {
     localStorage.setItem("hst-theme", next ? "dark" : "light");
   }
 
-  const links = [
-    { href: "#berita", label: "Berita" },
-    { href: "#program", label: "Layanan" },
-    { href: "#kecamatan", label: "Kecamatan" },
-    { href: "#data", label: "Data" },
-  ];
-
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
@@ -52,65 +114,134 @@ export default function Header() {
             : "bg-black/20 text-white backdrop-blur-md border-b border-white/10"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <a href="#beranda" className="text-lg font-bold">
-          Pemkab Hulu Sungai Tengah
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+        <a href="#beranda" className="flex items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#0a1628]">
+            HST
+          </span>
+          <span className="leading-tight">
+            <span className="block text-sm font-bold tracking-wide">
+              PORTAL PEMERINTAH DAERAH
+            </span>
+            <span className="block text-sm font-bold tracking-wide">
+              KABUPATEN HULU SUNGAI TENGAH
+            </span>
+          </span>
         </a>
-        <nav className="hidden gap-5 text-sm font-medium md:flex">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="hover:opacity-70">
-              {l.label}
-            </a>
-          ))}
+
+        <nav className="hidden items-center gap-6 text-sm font-medium lg:flex">
+          {menus.map((m) =>
+            m.items ? (
+              <div
+                key={m.label}
+                className="relative"
+                onMouseEnter={() => setOpenMenu(m.label)}
+                onMouseLeave={() => setOpenMenu(null)}
+              >
+                <button className="flex items-center gap-1 py-2 hover:opacity-70">
+                  {m.label} <span className="text-xs">▾</span>
+                </button>
+                <AnimatePresence>
+                  {openMenu === m.label && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.2 }}
+                      className="absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 rounded-2xl bg-white p-3 text-[#0a1628] shadow-xl dark:bg-[#12233d] dark:text-white"
+                    >
+                      <div className="grid grid-cols-1 gap-1">
+                        {m.items.map((it) => (
+                          <a
+                            key={it.label}
+                            href={it.href}
+                            target={it.href.startsWith("http") ? "_blank" : undefined}
+                            rel="noreferrer"
+                            className="rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-white/10"
+                          >
+                            {it.label}
+                          </a>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <a
+                key={m.label}
+                href={m.href}
+                className="border-b-2 border-[#2563eb] py-2 font-bold text-[#2563eb] dark:text-sky-400"
+              >
+                {m.label}
+              </a>
+            )
+          )}
         </nav>
+
         <div className="flex items-center gap-2">
           <button
             onClick={toggleDark}
-            aria-label="Ganti mode gelap atau terang"
-            className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
-              dark
-                ? "bg-white text-[#0a1628] border-white"
-                : scrolled
-                  ? "border-slate-300 text-[#0a1628]"
-                  : "border-white/40 text-white"
+            aria-label="Ubah mode tampilan"
+            className={`flex h-8 w-14 items-center rounded-full border px-1 transition-colors ${
+              dark ? "justify-end bg-[#2563eb] border-[#2563eb]" : "justify-start bg-slate-200 border-slate-300"
             }`}
           >
-            {dark ? "☀ Terang" : "☾ Gelap"}
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs text-[#0a1628]">
+              {dark ? "☀" : "☾"}
+            </span>
+          </button>
+          <button
+            aria-label="Ubah ke Bahasa Inggris"
+            className={`hidden rounded-full border px-3 py-1.5 text-sm font-semibold sm:inline-block ${
+              dark || !scrolled ? "border-white/40 text-white" : "border-slate-300 text-[#0a1628]"
+            }`}
+          >
+            🌐 ID
           </button>
           <a
-            href="#program"
-            className="hidden rounded-full bg-[#2563eb] px-4 py-1.5 text-sm font-semibold text-white md:inline-block"
+            href={OFFICIAL}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden rounded-full bg-[#2563eb] px-5 py-2 text-sm font-semibold text-white sm:inline-block"
           >
-            Layanan
+            Masuk →
           </a>
           <button
-            onClick={() => setOpen(!open)}
+            onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Buka menu"
-            className="rounded-full border border-white/40 px-3 py-1.5 text-sm font-semibold md:hidden"
+            className="rounded-full border border-white/40 px-3 py-1.5 text-sm font-semibold lg:hidden"
           >
             Menu
           </button>
         </div>
       </div>
+
       <AnimatePresence>
-        {open && (
+        {mobileOpen && (
           <motion.nav
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden bg-white text-[#0a1628] dark:bg-[#0a1628] dark:text-white md:hidden"
+            className="overflow-hidden bg-white text-[#0a1628] dark:bg-[#0a1628] dark:text-white lg:hidden"
           >
             <div className="flex flex-col px-4 pb-4">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-slate-100 py-3 font-medium dark:border-white/10"
-                >
-                  {l.label}
-                </a>
+              {menus.map((m) => (
+                <div key={m.label} className="border-b border-slate-100 dark:border-white/10">
+                  <p className="py-3 font-bold">{m.label}</p>
+                  {m.items?.map((it) => (
+                    <a
+                      key={it.label}
+                      href={it.href}
+                      target={it.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noreferrer"
+                      className="block py-2 pl-3 text-sm"
+                    >
+                      {it.label}
+                    </a>
+                  ))}
+                </div>
               ))}
             </div>
           </motion.nav>
