@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Warna dasar Konsep No. 1: navy sangat gelap, putih, satu biru aksen.
+   Warna solid saja, tanpa gradien ramai. */
+@theme {
+  --color-navy: #0a1628;
+  --color-navy-light: #12233d;
+  --color-accent: #2563eb;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0a1628;
+  font-family: var(--font-sans);
+}
