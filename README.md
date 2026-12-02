@@ -1,38 +1,32 @@
-# Belajar Next.js — Konsep No. 1 (Umum)
+# Portal Pemkab Hulu Sungai Tengah
 
-Starter Next.js 16 + React 19 + Tailwind CSS 4 + motion.dev untuk Konsep No. 1
-"Layar Penuh" (gelap sinematik ala Jakarta Smart City). Tanpa nama proyek,
-isi contoh saja.
+Next.js 16 + React 19 + Tailwind CSS 4 + motion.dev.
+Landing portal resmi Pemerintah Kabupaten Hulu Sungai Tengah,
+dibangun dari Konsep No. 1 "Layar Penuh".
 
-Animasi motion.dev dipakai secukupnya saja: Hero muncul pelan (0.4 detik),
-section muncul sekali saat di-scroll, kartu layanan delay maksimal 0.15 detik.
-Tanpa stagger panjang, tanpa hover membesar.
+## Isi
 
-## Cara menjalankan
+Data nyata, bukan contoh:
+- Ibu kota Barabai, luas 1.472 km², penduduk 272.140 jiwa (30 Jun 2025)
+- 11 kecamatan, 161 desa, 8 kelurahan
+- Bupati Samsul Rizal, Wakil Bupati Gusti Rosyadi Elmi (20 Feb 2025 – 2030)
 
-```bash
+Tanpa Sambutan Bupati/Wakil Bupati, sesuai permintaan Kiem.
+
+## Layanan (tautan nyata)
+
+- Open Data HST — https://opendata.hstkab.go.id
+- SIKENTAS — https://sikentas.hstkab.go.id/
+- Portal Resmi Pemkab HST — https://hstkab.go.id
+- MCP Server Open Data — https://opendata.hstkab.go.id/mcp
+
+Layanan OPD lainnya via Portal Resmi.
+
+## Menjalankan
+
+```
 npm install
 npm run dev
 ```
 
 Buka http://localhost:3000
-
-## Struktur
-
-```
-app/
-  layout.tsx      -> kerangka HTML, judul, font
-  page.tsx        -> susunan semua section, berurutan
-  globals.css     -> Tailwind + warna dasar (navy gelap, putih, biru aksen)
-  components/     -> satu file = satu section
-  data/           -> isi contoh (berita, layanan, program, agenda)
-public/images/    -> taruh foto asli di sini, ganti placeholder
-```
-
-## Catatan
-
-- Semua teks dan angka di `app/data/` adalah CONTOH ISI, bukan data nyata.
-  Ganti dengan data nyata saat dipakai untuk proyek sungguhan.
-- Foto di komponen masih placeholder warna solid. Ganti dengan foto asli
-  (foto gedung, staf, dan kegiatan nyata) supaya tidak terasa seperti AI.
-- Ini starter belajar, bukan proyek lindungmas.

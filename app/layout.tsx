@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Layanan Digital — Konsep No. 1",
-  description: "Contoh website layanan publik, Konsep No. 1 Layar Penuh.",
+  title: "Pemerintah Kabupaten Hulu Sungai Tengah",
+  description: "Portal resmi Pemerintah Kabupaten Hulu Sungai Tengah, Barabai, Kalimantan Selatan.",
 };
 
 export default function RootLayout({
