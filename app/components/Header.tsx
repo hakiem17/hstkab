@@ -45,9 +45,11 @@ export default function Header() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-white/70 text-[#0a1628] shadow-lg shadow-black/5 backdrop-blur-xl border-b border-white/40 dark:bg-[#0a1628]/70 dark:text-white dark:border-white/10 dark:shadow-black/40"
-          : "bg-black/20 text-white backdrop-blur-md border-b border-white/10"
+        dark
+          ? "bg-[#0a1628]/80 text-white shadow-lg shadow-black/40 backdrop-blur-xl border-b border-white/15"
+          : scrolled
+            ? "bg-white/70 text-[#0a1628] shadow-lg shadow-black/5 backdrop-blur-xl border-b border-white/40"
+            : "bg-black/20 text-white backdrop-blur-md border-b border-white/10"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
@@ -65,10 +67,12 @@ export default function Header() {
           <button
             onClick={toggleDark}
             aria-label="Ganti mode gelap atau terang"
-            className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${
-              scrolled
-                ? "border-slate-300 dark:border-white/30"
-                : "border-white/40"
+            className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
+              dark
+                ? "bg-white text-[#0a1628] border-white"
+                : scrolled
+                  ? "border-slate-300 text-[#0a1628]"
+                  : "border-white/40 text-white"
             }`}
           >
             {dark ? "☀ Terang" : "☾ Gelap"}
