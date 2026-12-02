@@ -5,14 +5,24 @@ import { services } from "../data/content";
 
 export default function Services() {
   const [active, setActive] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const filtered = services.filter((s) =>
+    (s.title + " " + s.desc).toLowerCase().includes(query.toLowerCase())
+  );
   const selected = services.find((s) => s.id === active);
   return (
     <section id="layanan" className="bg-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="text-4xl font-bold">Layanan Populer</h2>
         <p className="mt-2 text-slate-500">Klik satu layanan untuk melihat syaratnya. Isi contoh.</p>
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Cari layanan, contoh: KTP"
+          className="mt-6 w-full max-w-md rounded-full border border-slate-300 px-5 py-3"
+        />
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {services.map((s, i) => (
+          {filtered.map((s, i) => (
             <motion.button
               key={s.id}
               initial={{ opacity: 0, y: 12 }}

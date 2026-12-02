@@ -13,6 +13,9 @@ export const news = [
   { id: 2, tag: "PEMERINTAHAN", title: "Contoh berita: command center kini memantau layanan 24 jam", date: "1 Desember 2026" },
   { id: 3, tag: "KEGIATAN", title: "Contoh berita: sosialisasi layanan digital di 5 kecamatan", date: "28 November 2026" },
   { id: 4, tag: "PENGUMUMAN", title: "Contoh berita: jadwal layanan selama libur akhir tahun", date: "27 November 2026" },
+  { id: 5, tag: "PROGRAM UNGGULAN", title: "Contoh berita: 128 layanan kini bisa diurus daring", date: "25 November 2026" },
+  { id: 6, tag: "KEGIATAN", title: "Contoh berita: pelatihan operator layanan di 11 kecamatan", date: "22 November 2026" },
+  { id: 7, tag: "PEMERINTAHAN", title: "Contoh berita: evaluasi layanan bulanan November", date: "20 November 2026" },
 ];
 
 export const programs = [
@@ -20,6 +23,36 @@ export const programs = [
   { id: "akademi", title: "Akademi Digital", desc: "Contoh: pelatihan digital untuk warga dan ASN." },
   { id: "command", title: "Command Center", desc: "Contoh: ruang kendali layanan dan pengaduan." },
   { id: "hotline", title: "Hotline Layanan", desc: "Contoh: pusat bantuan telepon 24 jam." },
+];
+
+// CONTOH ISI — bukan data nyata.
+export const cityStatus = [
+  { label: "Cuaca", value: "24°C Hujan Ringan" },
+  { label: "Kualitas udara", value: "Baik (AQI 42)" },
+  { label: "Lalu lintas", value: "Lancar" },
+  { label: "Muka air sungai", value: "Normal" },
+];
+
+export const trackingExamples: Record<string, { title: string; steps: string[]; done: number }> = {
+  "PW-1042": { title: "Contoh: Pengurusan dokumen", steps: ["Diterima", "Diverifikasi", "Diproses", "Selesai"], done: 3 },
+  "LP-2210": { title: "Contoh: Laporan warga", steps: ["Diterima", "Diteruskan ke OPD", "Ditindaklanjuti", "Selesai"], done: 2 },
+  "PW-0871": { title: "Contoh: Perizinan usaha", steps: ["Diterima", "Diverifikasi", "Diproses", "Selesai"], done: 4 },
+};
+
+export const openDataMonthly = [
+  { month: "Jul", value: 9.8 },
+  { month: "Agu", value: 10.6 },
+  { month: "Sep", value: 11.2 },
+  { month: "Okt", value: 12.4 },
+  { month: "Nov", value: 13.3 },
+  { month: "Des", value: 13.9 },
+];
+
+export const openDataSets = [
+  { id: "layanan", title: "Contoh dataset: layanan selesai per bulan" },
+  { id: "pengaduan", title: "Contoh dataset: pengaduan per kecamatan" },
+  { id: "anggaran", title: "Contoh dataset: realisasi anggaran layanan" },
+  { id: "kunjungan", title: "Contoh dataset: kunjungan layanan per bulan" },
 ];
 
 export const agenda = [

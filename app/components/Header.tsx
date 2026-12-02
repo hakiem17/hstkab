@@ -9,6 +9,8 @@ export default function Header() {
           <a href="#berita">Berita</a>
           <a href="#layanan">Layanan</a>
           <a href="#program">Program</a>
+          <a href="#lacak">Lacak</a>
+          <a href="#data">Data</a>
           <a href="#agenda">Agenda</a>
           <a href="#faq">Tanya Jawab</a>
         </nav>
