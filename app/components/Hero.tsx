@@ -1,15 +1,25 @@
 "use client";
 import { motion } from "motion/react";
+import { heroPhoto, stats } from "../data/content";
 
+// Hero full-screen ala Jakarta Smart City: foto penuh, judul sangat besar,
+// ruang gelap yang lega. Foto ilustrasi pegunungan — ganti dengan foto
+// resmi Pemkab HST saat tersedia.
 export default function Hero() {
   return (
-    <section id="beranda" className="bg-[#0a1628] text-white">
-      <div className="mx-auto max-w-6xl px-4 py-20">
+    <section id="beranda" className="relative min-h-screen overflow-hidden bg-[#0a1628] text-white">
+      <img
+        src={heroPhoto}
+        alt="Pegunungan Meratus, Kalimantan Selatan"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-[#0a1628]/70" />
+      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-4 py-24">
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="text-sm font-semibold uppercase tracking-widest text-sky-400"
+          className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-400"
         >
           Pemerintah Kabupaten Hulu Sungai Tengah
         </motion.p>
@@ -17,26 +27,34 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut", delay: 0.05 }}
-          className="mt-4 max-w-3xl text-5xl font-bold leading-tight md:text-6xl"
+          className="mt-6 max-w-4xl text-6xl font-bold leading-[1.05] md:text-7xl"
         >
-          Bumi Murakata, Barabai, Kalimantan Selatan
+          Selamat Datang di Bumi Murakata
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
-          className="mt-4 max-w-2xl text-lg text-slate-300"
+          className="mt-6 max-w-2xl text-xl text-slate-200"
         >
-          Portal resmi Pemerintah Kabupaten Hulu Sungai Tengah. Ibu kota di
-          Barabai, luas 1.472 km², 11 kecamatan, 161 desa dan 8 kelurahan.
+          Barabai, Kalimantan Selatan. Di kaki Pegunungan Meratus, 11
+          kecamatan, 161 desa dan 8 kelurahan.
         </motion.p>
-        <div className="mt-8 flex gap-3">
-          <a href="#layanan" className="rounded-full bg-[#2563eb] px-6 py-3 font-semibold">
+        <div className="mt-10 flex flex-wrap gap-3">
+          <a href="#layanan" className="rounded-full bg-[#2563eb] px-7 py-3 font-semibold">
             Lihat Layanan
           </a>
-          <a href="#kecamatan" className="rounded-full border border-white/40 px-6 py-3 font-semibold">
-            Daftar Kecamatan
+          <a href="#berita" className="rounded-full border border-white/60 px-7 py-3 font-semibold">
+            Berita Resmi
           </a>
+        </div>
+        <div className="mt-16 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <p className="text-4xl font-bold">{s.value}</p>
+              <p className="mt-1 text-sm text-slate-300">{s.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

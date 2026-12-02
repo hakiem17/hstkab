@@ -6,10 +6,10 @@ export default function Header() {
           Pemkab Hulu Sungai Tengah
         </a>
         <nav className="flex gap-5 text-sm font-medium">
-          <a href="#layanan">Layanan</a>
+          <a href="#berita">Berita</a>
+          <a href="#program">Layanan</a>
           <a href="#kecamatan">Kecamatan</a>
           <a href="#data">Data</a>
-          <a href="https://hstkab.go.id" target="_blank" rel="noreferrer">Berita Resmi →</a>
         </nav>
       </div>
     </header>

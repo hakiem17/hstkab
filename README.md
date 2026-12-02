@@ -2,7 +2,9 @@
 
 Next.js 16 + React 19 + Tailwind CSS 4 + motion.dev.
 Landing portal resmi Pemerintah Kabupaten Hulu Sungai Tengah,
-dibangun dari Konsep No. 1 "Layar Penuh".
+struktur Konsep No. 1 "Layar Penuh" ala Jakarta Smart City:
+hero foto full-screen, mosaik berita pita hitam, layanan unggulan
+dengan foto, 4 prinsip pita navy, tabel 11 kecamatan, Data Terbuka.
 
 ## Isi
 
@@ -11,7 +13,11 @@ Data nyata, bukan contoh:
 - 11 kecamatan, 161 desa, 8 kelurahan
 - Bupati Samsul Rizal, Wakil Bupati Gusti Rosyadi Elmi (20 Feb 2025 – 2030)
 
-Tanpa Sambutan Bupati/Wakil Bupati, sesuai permintaan Kiem.
+Tanpa Sambutan Bupati/Wakil Bupati. Tanpa judul berita karangan —
+tile berita mengarah ke situs resmi hstkab.go.id.
+
+Foto hero dan tile adalah foto ilustrasi dari Unsplash, ganti dengan
+foto resmi Pemkab HST saat tersedia.
 
 ## Layanan (tautan nyata)
 
@@ -20,8 +26,6 @@ Tanpa Sambutan Bupati/Wakil Bupati, sesuai permintaan Kiem.
 - Portal Resmi Pemkab HST — https://hstkab.go.id
 - MCP Server Open Data — https://opendata.hstkab.go.id/mcp
 
-Layanan OPD lainnya via Portal Resmi.
-
 ## Menjalankan
 
 ```
@@ -29,4 +33,4 @@ npm install
 npm run dev
 ```
 
-Buka http://localhost:3000
+Buka http://localhost:3000 — live di https://hstkab-steel.vercel.app/
