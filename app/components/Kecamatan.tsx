@@ -10,11 +10,11 @@ export default function Kecamatan() {
     k.name.toLowerCase().includes(query.toLowerCase())
   );
   return (
-    <section id="kecamatan" className="bg-slate-50">
+    <section id="kecamatan" className="bg-slate-50 dark:bg-[#0f1f38] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">11 Kecamatan</h2>
-          <p className="mt-2 text-slate-500">
+          <p className="mt-2 text-slate-500 dark:text-slate-300">
             Total 161 desa dan 8 kelurahan. Sumber: BPS HST Dalam Angka 2020.
           </p>
         </Reveal>
@@ -22,9 +22,9 @@ export default function Kecamatan() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari kecamatan, contoh: Barabai"
-          className="mt-6 w-full max-w-md rounded-full border border-slate-300 bg-white px-5 py-3"
+          className="mt-6 w-full max-w-md rounded-full border border-slate-300 bg-white px-5 py-3 dark:border-white/20 dark:bg-[#12233d] dark:text-white dark:placeholder:text-slate-400"
         />
-        <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#12233d]">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-slate-200">

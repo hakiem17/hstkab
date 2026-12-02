@@ -10,10 +10,10 @@ export default function Programs() {
   const [active, setActive] = useState(layanan[0].id);
   const selected = layanan.find((p) => p.id === active)!;
   return (
-    <section id="program" className="bg-white">
+    <section id="program" className="bg-white dark:bg-[#0a1628] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-20">
         <Reveal>
-          <h2 className="text-5xl font-bold text-[#0a1628]">Layanan Unggulan</h2>
+          <h2 className="text-5xl font-bold text-[#0a1628] dark:text-white">Layanan Unggulan</h2>
         </Reveal>
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           <div className="overflow-hidden rounded-2xl">
@@ -37,7 +37,9 @@ export default function Programs() {
                   key={p.id}
                   onClick={() => setActive(p.id)}
                   className={`relative rounded-full px-5 py-2 font-semibold ${
-                    active === p.id ? "text-white" : "border border-slate-300 text-[#0a1628]"
+                    active === p.id
+                      ? "text-white"
+                      : "border border-slate-300 text-[#0a1628] dark:border-white/30 dark:text-white"
                   }`}
                 >
                   {active === p.id && (
@@ -59,8 +61,8 @@ export default function Programs() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3 }}
               >
-                <h3 className="mt-6 text-3xl font-bold text-[#0a1628]">{selected.title}</h3>
-                <p className="mt-3 text-lg text-slate-600">{selected.desc}</p>
+                <h3 className="mt-6 text-3xl font-bold text-[#0a1628] dark:text-white">{selected.title}</h3>
+                <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">{selected.desc}</p>
                 <a
                   href={selected.url}
                   target="_blank"
