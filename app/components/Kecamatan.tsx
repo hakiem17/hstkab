@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { kecamatan } from "../data/content";
 import Reveal from "./Reveal";
 
@@ -34,14 +35,23 @@ export default function Kecamatan() {
               </tr>
             </thead>
             <tbody>
-              {filtered.map((k) => (
-                <tr key={k.name} className="border-b border-slate-100">
-                  <td className="px-5 py-3 font-semibold">{k.name}</td>
-                  <td className="px-5 py-3">{k.ibukota}</td>
-                  <td className="px-5 py-3">{k.desa}</td>
-                  <td className="px-5 py-3">{k.kelurahan}</td>
-                </tr>
-              ))}
+              <AnimatePresence>
+                {filtered.map((k) => (
+                  <motion.tr
+                    key={k.name}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="border-b border-slate-100"
+                  >
+                    <td className="px-5 py-3 font-semibold">{k.name}</td>
+                    <td className="px-5 py-3">{k.ibukota}</td>
+                    <td className="px-5 py-3">{k.desa}</td>
+                    <td className="px-5 py-3">{k.kelurahan}</td>
+                  </motion.tr>
+                ))}
+              </AnimatePresence>
             </tbody>
           </table>
         </div>

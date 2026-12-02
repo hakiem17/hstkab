@@ -1,9 +1,10 @@
+"use client";
+import { motion } from "motion/react";
 import { forestPhoto, buildingPhoto, dataPhoto, heroPhoto } from "../data/content";
 import Reveal from "./Reveal";
 
 // Mosaik berita asimetris ala Jakarta Smart City, pita hitam.
-// TIDAK ada judul berita karangan — semua tile mengarah ke situs resmi,
-// judul aslinya ada di sana.
+// TIDAK ada judul berita karangan — semua tile mengarah ke situs resmi.
 const tiles = [
   {
     title: "Berita Resmi Pemkab HST",
@@ -47,12 +48,17 @@ export default function Berita() {
           </p>
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {tiles.map((t) => (
-            <a
+          {tiles.map((t, i) => (
+            <motion.a
               key={t.title}
               href={t.url}
               target="_blank"
               rel="noreferrer"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: Math.min(i * 0.05, 0.15) }}
+              whileHover={{ y: -4 }}
               className={
                 t.big
                   ? "relative min-h-72 overflow-hidden rounded-2xl md:col-span-2"
@@ -66,7 +72,7 @@ export default function Berita() {
                 <p className="mt-2 text-slate-200">{t.desc}</p>
                 <p className="mt-3 text-sm font-semibold text-sky-400">Buka →</p>
               </div>
-            </a>
+            </motion.a>
           ))}
         </div>
       </div>

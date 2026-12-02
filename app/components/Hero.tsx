@@ -8,9 +8,12 @@ import { heroPhoto, stats } from "../data/content";
 export default function Hero() {
   return (
     <section id="beranda" className="relative min-h-screen overflow-hidden bg-[#0a1628] text-white">
-      <img
+      <motion.img
         src={heroPhoto}
         alt="Pegunungan Meratus, Kalimantan Selatan"
+        initial={{ scale: 1.08 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-[#0a1628]/70" />
@@ -49,13 +52,26 @@ export default function Hero() {
           </a>
         </div>
         <div className="mt-16 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label}>
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.15 + Math.min(i * 0.05, 0.15) }}
+            >
               <p className="text-4xl font-bold">{s.value}</p>
               <p className="mt-1 text-sm text-slate-300">{s.label}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
+        <motion.a
+          href="#berita"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="mt-12 inline-block w-fit text-sm font-semibold text-slate-300"
+        >
+          Gulir ke bawah ↓
+        </motion.a>
       </div>
     </section>
   );

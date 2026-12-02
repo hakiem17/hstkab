@@ -1,3 +1,5 @@
+"use client";
+import { motion } from "motion/react";
 import { openData } from "../data/content";
 import Reveal from "./Reveal";
 
@@ -13,21 +15,30 @@ export default function OpenData() {
           </p>
         </Reveal>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {openData.map((d) => (
-            <div key={d.label} className="rounded-2xl bg-[#12233d] p-6">
+          {openData.map((d, i) => (
+            <motion.div
+              key={d.label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: Math.min(i * 0.05, 0.15) }}
+              whileHover={{ y: -4 }}
+              className="rounded-2xl bg-[#12233d] p-6"
+            >
               <p className="text-4xl font-bold">{d.value}</p>
               <p className="mt-1 text-sm text-slate-400">{d.label}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
-        <a
+        <motion.a
           href="https://opendata.hstkab.go.id"
           target="_blank"
           rel="noreferrer"
+          whileHover={{ y: -2 }}
           className="mt-8 inline-block rounded-full bg-[#2563eb] px-6 py-3 font-semibold"
         >
           Buka opendata.hstkab.go.id →
-        </a>
+        </motion.a>
       </div>
     </section>
   );

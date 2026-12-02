@@ -33,6 +33,7 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, ease: "easeOut", delay: Math.min(i * 0.05, 0.15) }}
+              whileHover={{ y: -4 }}
               className="rounded-2xl border border-slate-200 p-6 hover:border-[#2563eb]"
             >
               <h3 className="text-lg font-bold">{s.title}</h3>
