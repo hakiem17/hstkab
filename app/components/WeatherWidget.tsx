@@ -1,88 +1,93 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// Widget cuaca di bawah header, data live dari Open-Meteo
-// untuk Barabai, Hulu Sungai Tengah (-2.59, 115.38), zona Asia/Makassar.
-const labels: Record<number, string> = {
-  0: "Cerah",
-  1: "Cerah Berawan",
-  2: "Berawan",
-  3: "Mendung",
-  45: "Berkabut",
-  48: "Berkabut",
-  51: "Gerimis Ringan",
-  53: "Gerimis",
-  55: "Gerimis Lebat",
-  61: "Hujan Ringan",
-  63: "Hujan",
-  65: "Hujan Lebat",
-  71: "Salju Ringan",
-  80: "Hujan Ringan",
-  81: "Hujan",
-  82: "Hujan Lebat",
-  95: "Hujan Petir",
-};
+// Widget cuaca ala https://www.jogjaprov.go.id/ :
+// satu bar putih panjang, sudut membulat, bayangan lembut, di bawah
+// header dan di atas hero. Kiri: lokasi, ikon, suhu besar. Kanan:
+// 7 kolom prakiraan, singkatan hari, ikon kecil, suhu maks di atas
+// suhu min. Tanpa kelembaban, angin, dan jam. Data live Open-Meteo
+// untuk Barabai (-2.59, 115.38), zona Asia/Makassar.
+function Icon({ code, size = 36 }: { code: number; size?: number }) {
+  const rain = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95].includes(code);
+  const cloudy = code >= 1;
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="20" cy="18" r="9" fill="#fbbf24" />
+      {cloudy && (
+        <ellipse cx="26" cy="26" rx="13" ry="8" fill="#94a3b8" />
+      )}
+      {rain && (
+        <g stroke="#3b82f6" strokeWidth="2.5" strokeLinecap="round">
+          <line x1="18" y1="38" x2="16" y2="43" />
+          <line x1="26" y1="38" x2="24" y2="43" />
+          <line x1="34" y1="38" x2="32" y2="43" />
+        </g>
+      )}
+    </svg>
+  );
+}
 
-type Weather = {
-  temp: number;
-  humidity: number;
-  wind: number;
-  code: number;
-  time: string;
-};
+type Day = { date: string; code: number; max: number; min: number };
+type Data = { temp: number; code: number; days: Day[] };
+
+const dayNames = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
 
 export default function WeatherWidget() {
-  const [w, setW] = useState<Weather | null>(null);
+  const [data, setData] = useState<Data | null>(null);
 
   useEffect(() => {
     fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=-2.59&longitude=115.38&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FMakassar"
+      "https://api.open-meteo.com/v1/forecast?latitude=-2.59&longitude=115.38&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FMakassar&forecast_days=7"
     )
       .then((r) => r.json())
       .then((d) =>
-        setW({
-          temp: d.current.temperature_2m,
-          humidity: d.current.relative_humidity_2m,
-          wind: d.current.wind_speed_10m,
+        setData({
+          temp: Math.round(d.current.temperature_2m),
           code: d.current.weather_code,
-          time: d.current.time,
+          days: d.daily.time.map((date: string, i: number) => ({
+            date,
+            code: d.daily.weather_code[i],
+            max: Math.round(d.daily.temperature_2m_max[i]),
+            min: Math.round(d.daily.temperature_2m_min[i]),
+          })),
         })
       )
-      .catch(() => setW(null));
+      .catch(() => setData(null));
   }, []);
 
   return (
-    <div className="bg-[#0a1628] pt-16 text-white dark:bg-[#12233d]">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2.5 text-sm">
-        <span className="font-bold">Barabai, Hulu Sungai Tengah</span>
-        {w ? (
-          <>
-            <span>
-              {w.temp}°C · {labels[w.code] ?? "Cuaca saat ini"}
-            </span>
-            <span>Kelembaban {w.humidity}%</span>
-            <span>Angin {w.wind} km/jam</span>
-            <span className="text-white/60">
-              {new Date(w.time).toLocaleDateString("id-ID", {
-                weekday: "long",
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })}
-              {" · "}
-              {new Date(w.time).toLocaleTimeString("id-ID", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}{" "}
-              WITA
-            </span>
-          </>
-        ) : (
-          <span className="text-white/60">Memuat cuaca…</span>
-        )}
-        <span className="ml-auto hidden text-xs text-white/50 md:inline">
-          Sumber: Open-Meteo
-        </span>
+    <div className="bg-slate-100 pt-20 pb-4 dark:bg-[#0a1628]">
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-white px-6 py-4 text-[#0a1628] shadow-md dark:bg-[#12233d] dark:text-white">
+          {!data ? (
+            <>
+              <span className="h-6 w-24 animate-pulse rounded bg-slate-200" />
+              <span className="h-10 w-10 animate-pulse rounded-full bg-slate-200" />
+              <span className="h-8 w-16 animate-pulse rounded bg-slate-200" />
+            </>
+          ) : (
+            <>
+              <span className="text-lg font-bold">Barabai</span>
+              <Icon code={data.code} size={44} />
+              <span className="text-4xl font-bold">{data.temp}°C</span>
+              <div className="ml-auto grid flex-1 grid-cols-7 gap-2">
+                {data.days.map((d) => (
+                  <div key={d.date} className="text-center">
+                    <p className="text-sm font-semibold">
+                      {dayNames[new Date(d.date + "T12:00:00").getDay()]}
+                    </p>
+                    <div className="mx-auto w-fit">
+                      <Icon code={d.code} size={28} />
+                    </div>
+                    <p className="text-sm">
+                      <span className="font-bold">{d.max}°</span> / {d.min}°
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
