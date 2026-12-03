@@ -6,7 +6,7 @@ import Reveal from "./Reveal";
 // Angka dari Kiem: 301 dataset, 34 instansi, 6 MCP Tools.
 export default function OpenData() {
   return (
-    <section id="data" className="bg-[#0A1128] text-white">
+    <section id="data" className="bg-[#0A0F0D] text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Data Terbuka HST</h2>
@@ -23,7 +23,7 @@ export default function OpenData() {
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: Math.min(i * 0.05, 0.15) }}
               whileHover={{ y: -4 }}
-              className="rounded-2xl bg-[#1C3782] p-6"
+              className="rounded-2xl bg-[#1B2D24] p-6"
             >
               <p className="text-4xl font-bold">{d.value}</p>
               <p className="mt-1 text-sm text-slate-400">{d.label}</p>
@@ -35,7 +35,7 @@ export default function OpenData() {
           target="_blank"
           rel="noreferrer"
           whileHover={{ y: -2 }}
-          className="mt-8 inline-block rounded-full bg-[#4379F2] px-6 py-3 font-semibold"
+          className="mt-8 inline-block rounded-full bg-[#A3E635] px-6 py-3 font-semibold text-[#0A0F0D]"
         >
           Buka opendata.hstkab.go.id →
         </motion.a>

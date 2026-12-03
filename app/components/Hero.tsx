@@ -74,13 +74,13 @@ export default function Hero() {
   );
 
   return (
-    <section id="beranda" className="bg-[#E8EFFF] pt-16 text-[#0A1128] dark:bg-[#0A1128] dark:text-white">
+    <section id="beranda" className="bg-[#F4FCE3] pt-16 text-[#0A0F0D] dark:bg-[#0A0F0D] dark:text-white">
       <div className="mx-auto grid w-[94%] gap-10 px-4 py-14 sm:w-[88%] md:grid-cols-2 md:items-center lg:w-[78%] lg:max-w-[1500px] lg:px-6">
         <div>
           <h1 className="text-6xl font-bold leading-[1.05] md:text-7xl">
             Layanan
             <br />
-            <span className="text-[#4379F2]">Publik</span>
+            <span className="text-[#1B2D24] dark:text-[#A3E635]">Publik</span>
           </h1>
           <p className="mt-5 max-w-md text-lg">
             Selamat Datang, Dapatkan layanan publik untuk memenuhi kebutuhan
@@ -93,7 +93,7 @@ export default function Hero() {
                 .getElementById("layanan")
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="mt-6 flex max-w-md items-center rounded-full bg-white p-1.5 shadow-md dark:bg-[#1C3782]"
+            className="mt-6 flex max-w-md items-center rounded-full bg-white p-1.5 shadow-md dark:bg-[#1B2D24]"
           >
             <input
               value={q}
@@ -105,7 +105,7 @@ export default function Hero() {
               type="submit"
               disabled={!q}
               aria-label="Cari layanan"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#4379F2] text-lg font-bold text-white disabled:opacity-40"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#A3E635] text-lg font-bold text-[#0A0F0D] disabled:opacity-40"
             >
               ⌕
             </button>
@@ -118,7 +118,7 @@ export default function Hero() {
                   href={p.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#1C3782] shadow dark:bg-[#1C3782] dark:text-white"
+                  className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#1B2D24] shadow dark:bg-[#1B2D24] dark:text-white"
                 >
                   {p.label} ↗
                 </a>
@@ -139,7 +139,7 @@ export default function Hero() {
                   href={p.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-[#1C3782] shadow dark:bg-[#1C3782] dark:text-white"
+                  className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-[#1B2D24] shadow dark:bg-[#1B2D24] dark:text-white"
                 >
                   {p.label} ↗
                 </a>
@@ -166,9 +166,9 @@ export default function Hero() {
                 alt={slides[slide].alt}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-[#0A1128]/55" />
+              <div className="absolute inset-0 bg-[#0A0F0D]/55" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <span className="inline-block rounded-full bg-[#4379F2] px-3 py-1 text-xs font-bold">
+                <span className="inline-block rounded-full bg-[#A3E635] px-3 py-1 text-xs font-bold text-[#0A0F0D]">
                   {slides[slide].badge}
                 </span>
                 <h2 className="mt-3 text-2xl font-bold leading-snug md:text-3xl">
@@ -183,14 +183,14 @@ export default function Hero() {
           <button
             onClick={() => setSlide((slide - 1 + slides.length) % slides.length)}
             aria-label="Slide sebelumnya"
-            className="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-xl font-bold text-[#0A1128]"
+            className="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-xl font-bold text-[#0A0F0D]"
           >
             ‹
           </button>
           <button
             onClick={() => setSlide((slide + 1) % slides.length)}
             aria-label="Slide berikutnya"
-            className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-xl font-bold text-[#0A1128]"
+            className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-xl font-bold text-[#0A0F0D]"
           >
             ›
           </button>

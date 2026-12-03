@@ -10,7 +10,7 @@ export default function Kecamatan() {
     k.name.toLowerCase().includes(query.toLowerCase())
   );
   return (
-    <section id="kecamatan" className="bg-[#E8EFFF] dark:bg-[#0A1128] dark:text-white">
+    <section id="kecamatan" className="bg-[#F4FCE3] dark:bg-[#0A0F0D] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">11 Kecamatan</h2>
@@ -22,9 +22,9 @@ export default function Kecamatan() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari kecamatan, contoh: Barabai"
-          className="mt-6 w-full max-w-md rounded-full border border-slate-300 bg-white px-5 py-3 dark:border-white/20 dark:bg-[#1C3782] dark:text-white dark:placeholder:text-slate-400"
+          className="mt-6 w-full max-w-md rounded-full border border-slate-300 bg-white px-5 py-3 dark:border-white/20 dark:bg-[#1B2D24] dark:text-white dark:placeholder:text-slate-400"
         />
-        <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#1C3782]">
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#1B2D24]">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-slate-200">

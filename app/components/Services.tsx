@@ -34,11 +34,11 @@ export default function Services() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, ease: "easeOut", delay: Math.min(i * 0.05, 0.15) }}
               whileHover={{ y: -4 }}
-              className="rounded-2xl border border-slate-200 p-6 hover:border-[#4379F2]"
+              className="rounded-2xl border border-slate-200 p-6 hover:border-[#A3E635]"
             >
               <h3 className="text-lg font-bold">{s.title}</h3>
               <p className="mt-2 text-sm text-slate-500">{s.desc}</p>
-              <p className="mt-3 text-sm font-semibold text-[#4379F2]">{s.url} →</p>
+              <p className="mt-3 text-sm font-semibold text-[#1B2D24] dark:text-[#A3E635]">{s.url} →</p>
             </motion.a>
           ))}
         </div>

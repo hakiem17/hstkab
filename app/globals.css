@@ -3,15 +3,15 @@
 /* Dark mode asli: class .dark di <html>, bukan hanya prefers-color-scheme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Palet Royal Sapphire (Corporate Authority):
-   #0A1128 Midnight Navy, #1C3782 Sapphire Blue,
-   #4379F2 Electric Royal, #E8EFFF Soft Powder.
+/* Palet Cyber Lime (dari sumber palet):
+   #0A0F0D Obsidian Jet, #1B2D24 Deep Forest,
+   #A3E635 Cyber Lime Neon, #F4FCE3 Acid Tint.
    Warna solid saja, tanpa gradien ramai. */
 @theme {
-  --color-navy: #0A1128;
-  --color-navy-light: #1C3782;
-  --color-accent: #4379F2;
-  --color-powder: #E8EFFF;
+  --color-navy: #0A0F0D;
+  --color-navy-light: #1B2D24;
+  --color-accent: #A3E635;
+  --color-powder: #F4FCE3;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -31,11 +31,11 @@ html {
 
 body {
   background-color: #ffffff;
-  color: #0A1128;
+  color: #0A0F0D;
   font-family: var(--font-sans);
 }
 
 .dark body {
-  background-color: #0A1128;
+  background-color: #0A0F0D;
   color: #ffffff;
 }

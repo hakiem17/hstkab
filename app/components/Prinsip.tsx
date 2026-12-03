@@ -10,7 +10,7 @@ export default function Prinsip() {
   const [active, setActive] = useState(prinsip[0].id);
   const selected = prinsip.find((p) => p.id === active)!;
   return (
-    <section className="bg-[#0A1128] text-white">
+    <section className="bg-[#0A0F0D] text-white">
       <div className="mx-auto max-w-6xl px-4 py-20">
         <Reveal>
           <h2 className="text-5xl font-bold">4 Prinsip Kami</h2>
@@ -28,7 +28,7 @@ export default function Prinsip() {
                 <motion.span
                   layoutId="prinsip-pill"
                   transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="absolute inset-0 rounded-full bg-[#4379F2]"
+                  className="absolute inset-0 rounded-full bg-[#A3E635]"
                 />
               )}
               <span className="relative">{p.title}</span>
@@ -42,7 +42,7 @@ export default function Prinsip() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
-            className="mt-8 rounded-2xl bg-[#1C3782] p-8"
+            className="mt-8 rounded-2xl bg-[#1B2D24] p-8"
           >
             <h3 className="text-3xl font-bold">{selected.title}</h3>
             <p className="mt-3 text-lg text-slate-300">{selected.desc}</p>
