@@ -6,7 +6,7 @@ import Reveal from "./Reveal";
 // Angka dari Kiem: 301 dataset, 34 instansi, 6 MCP Tools.
 export default function OpenData() {
   return (
-    <section id="data" className="bg-navy text-white">
+    <section id="data" className="scroll-mt-40 bg-navy text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Data Terbuka HST</h2>

@@ -10,7 +10,7 @@ export default function Programs() {
   const [active, setActive] = useState(layanan[0].id);
   const selected = layanan.find((p) => p.id === active)!;
   return (
-    <section id="program" className="bg-white dark:bg-navy dark:text-white">
+    <section id="program" className="scroll-mt-40 bg-white dark:bg-navy dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-20">
         <Reveal>
           <h2 className="text-5xl font-bold text-navy dark:text-white">Layanan Unggulan</h2>

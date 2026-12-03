@@ -10,7 +10,7 @@ export default function Kecamatan() {
     k.name.toLowerCase().includes(query.toLowerCase())
   );
   return (
-    <section id="kecamatan" className="bg-powder dark:bg-navy dark:text-white">
+    <section id="kecamatan" className="scroll-mt-40 bg-powder dark:bg-navy dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">11 Kecamatan</h2>

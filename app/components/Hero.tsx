@@ -76,7 +76,7 @@ export default function Hero() {
   );
 
   return (
-    <section id="beranda" className="bg-[#FCFAF7] pt-16 text-[#1A1A1A] dark:bg-navy dark:text-white">
+    <section id="beranda" className="scroll-mt-40 bg-[#FCFAF7] pt-16 text-[#1A1A1A] dark:bg-navy dark:text-white">
       <div className="mx-auto grid w-[94%] gap-10 px-4 py-14 sm:w-[88%] md:grid-cols-2 md:items-center lg:w-[78%] lg:max-w-[1500px] lg:px-6">
         <div>
           <h1 className="text-6xl font-bold leading-[1.05] md:text-7xl">
@@ -91,6 +91,9 @@ export default function Hero() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              window.dispatchEvent(
+                new CustomEvent("hst-layanan-search", { detail: q })
+              );
               document
                 .getElementById("layanan")
                 ?.scrollIntoView({ behavior: "smooth" });
@@ -105,9 +108,8 @@ export default function Hero() {
             />
             <button
               type="submit"
-              disabled={!q}
               aria-label="Cari layanan"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8C1D2F] text-lg font-bold text-white disabled:opacity-40"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8C1D2F] text-lg font-bold text-white"
             >
               ⌕
             </button>
@@ -133,8 +135,8 @@ export default function Hero() {
             </div>
           )}
           <p className="mt-8 font-bold">Layanan Populer</p>
-          <div className="relative mt-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <div className="flex w-max animate-[marquee_30s_linear_infinite] gap-2">
+          <div className="relative mt-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
+            <div className="flex w-max animate-[marquee_30s_linear_infinite] gap-2 hover:[animation-play-state:paused]">
               {[...popular, ...popular].map((p, i) => (
                 <a
                   key={`${p.label}-${i}`}
@@ -169,7 +171,7 @@ export default function Hero() {
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-navy/55" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+              <div className="absolute inset-x-0 bottom-0 p-6 pb-20 text-white">
                 <span className="inline-block rounded-full bg-[#8C1D2F] px-3 py-1 text-xs font-bold text-white">
                   {slides[slide].badge}
                 </span>

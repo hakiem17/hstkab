@@ -269,7 +269,7 @@ export function FloatingButtons() {
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className="rounded-full bg-white px-4 py-2 text-sm font-bold text-navy shadow-lg dark:bg-navy-light dark:text-white"
       >
-        ↑ Kembali ke atas
+        <span className="text-lg font-black leading-none">↑</span> Kembali ke atas
       </button>
     </div>
   );

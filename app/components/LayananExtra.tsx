@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Reveal from "./Reveal";
 
 // Layanan ala Jogja: kotak cari + tile ikon, di bawah Layanan Unggulan.
@@ -24,11 +24,19 @@ const tiles = [
 
 export function LayananGrid() {
   const [q, setQ] = useState("");
+  // Pencarian dari hero meneruskan kata kuncinya ke kotak cari di sini.
+  useEffect(() => {
+    const onSearch = (e: Event) => {
+      setQ((e as CustomEvent<string>).detail || "");
+    };
+    window.addEventListener("hst-layanan-search", onSearch);
+    return () => window.removeEventListener("hst-layanan-search", onSearch);
+  }, []);
   const filtered = tiles.filter((t) =>
     t.label.toLowerCase().includes(q.toLowerCase())
   );
   return (
-    <section id="layanan" className="bg-powder dark:bg-navy dark:text-white">
+    <section id="layanan" className="scroll-mt-40 bg-powder dark:bg-navy dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Layanan Pemkab HST</h2>

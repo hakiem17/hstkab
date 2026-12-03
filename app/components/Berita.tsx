@@ -38,7 +38,7 @@ const tiles = [
 
 export default function Berita() {
   return (
-    <section id="berita" className="bg-black text-white">
+    <section id="berita" className="scroll-mt-40 bg-black text-white">
       <div className="mx-auto max-w-6xl px-4 py-20">
         <Reveal>
           <h2 className="text-5xl font-bold">Terbaru dari HST</h2>

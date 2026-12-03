@@ -83,6 +83,7 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [typed, setTyped] = useState("");
+  const [langNote, setLangNote] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("hst-theme");
@@ -127,7 +128,7 @@ export default function Header() {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className={`w-[94%] rounded-[20px] shadow-lg backdrop-blur-xl sm:w-[88%] lg:w-[78%] lg:max-w-[1500px] ${
+        className={`relative z-10 w-[94%] rounded-[20px] shadow-lg backdrop-blur-xl sm:w-[88%] lg:w-[78%] lg:max-w-[1500px] ${
           dark
             ? "bg-navy/90 text-white shadow-black/40"
             : "bg-white/90 text-navy shadow-black/10"
@@ -211,6 +212,10 @@ export default function Header() {
               </span>
             </button>
             <button
+              onClick={() => {
+                setLangNote(true);
+                setTimeout(() => setLangNote(false), 3000);
+              }}
               aria-label="Ubah ke Bahasa Inggris"
               className={`hidden rounded-full border px-3 py-1.5 text-sm font-semibold sm:inline-block ${
                 dark ? "border-white/40 text-white" : "border-slate-300 text-navy"
@@ -281,6 +286,12 @@ export default function Header() {
           <span className="animate-pulse">|</span>
         </span>
       </div>
+
+      {langNote && (
+        <div className="rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white shadow-lg">
+          Versi Bahasa Inggris belum tersedia.
+        </div>
+      )}
     </div>
   );
 }
