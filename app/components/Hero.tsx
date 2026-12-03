@@ -6,7 +6,9 @@ import { motion, AnimatePresence } from "motion/react";
 // Kiri: judul besar dua baris, subjudul, kotak cari layanan, dan
 // baris Layanan Populer yang berjalan. Kanan: carousel 4 slide
 // yang berganti sendiri tiap 7 detik, dengan panah dan dot.
-// Latar diputar dari palet yang ada: sekarang navy (dulu powder).
+// WARNA HERO MENGIKUTI JOGJA (bukan palet Royal Sapphire):
+// latar off-white, teks hitam pekat, "Publik" dan tombol cari
+// merah marun khas Jogja. Dark mode tetap navy seperti sebelumnya.
 const popular = [
   { label: "Open Data HST", href: "https://opendata.hstkab.go.id" },
   { label: "SIKENTAS", href: "https://sikentas.hstkab.go.id/" },
@@ -74,15 +76,15 @@ export default function Hero() {
   );
 
   return (
-    <section id="beranda" className="bg-navy pt-16 text-white">
+    <section id="beranda" className="bg-[#FCFAF7] pt-16 text-[#1A1A1A] dark:bg-navy dark:text-white">
       <div className="mx-auto grid w-[94%] gap-10 px-4 py-14 sm:w-[88%] md:grid-cols-2 md:items-center lg:w-[78%] lg:max-w-[1500px] lg:px-6">
         <div>
           <h1 className="text-6xl font-bold leading-[1.05] md:text-7xl">
             Layanan
             <br />
-            <span className="text-sky-400">Publik</span>
+            <span className="text-[#8C1D2F] dark:text-sky-400">Publik</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg text-white/85">
+          <p className="mt-5 max-w-md text-lg text-[#333333] dark:text-white/85">
             Selamat Datang, Dapatkan layanan publik untuk memenuhi kebutuhan
             masyarakat Hulu Sungai Tengah dengan mudah.
           </p>
@@ -105,7 +107,7 @@ export default function Hero() {
               type="submit"
               disabled={!q}
               aria-label="Cari layanan"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-bold text-white disabled:opacity-40"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8C1D2F] text-lg font-bold text-white disabled:opacity-40"
             >
               ⌕
             </button>
@@ -118,13 +120,13 @@ export default function Hero() {
                   href={p.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-navy-light shadow dark:bg-navy-light dark:text-white"
+                  className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#333333] shadow dark:bg-navy-light dark:text-white"
                 >
                   {p.label} ↗
                 </a>
               ))}
               {filtered.length === 0 && (
-                <p className="text-sm text-white/70">
+                <p className="text-sm text-neutral-500 dark:text-white/70">
                   Tidak ada layanan yang cocok.
                 </p>
               )}
@@ -139,7 +141,7 @@ export default function Hero() {
                   href={p.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-navy-light shadow dark:bg-navy-light dark:text-white"
+                  className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-[#333333] shadow dark:bg-navy-light dark:text-white"
                 >
                   {p.label} ↗
                 </a>
@@ -168,7 +170,7 @@ export default function Hero() {
               />
               <div className="absolute inset-0 bg-navy/55" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">
+                <span className="inline-block rounded-full bg-[#8C1D2F] px-3 py-1 text-xs font-bold text-white">
                   {slides[slide].badge}
                 </span>
                 <h2 className="mt-3 text-2xl font-bold leading-snug md:text-3xl">
