@@ -114,7 +114,7 @@ export default function Header() {
             }`
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <div className="flex w-full items-center justify-between gap-4 px-4 py-3 md:px-8">
         <a href="#beranda" className="flex items-center gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0A1128] text-sm font-bold text-white dark:bg-white dark:text-[#0A1128]">
             HST
