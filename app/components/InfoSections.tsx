@@ -8,7 +8,7 @@ const OFFICIAL = "https://hstkab.go.id";
 // di repo, jadi tampilkan keadaan kosong yang jujur, bukan karangan.
 export function Pengumuman() {
   return (
-    <section className="bg-white dark:bg-[#0a1628] dark:text-white">
+    <section className="bg-white dark:bg-[#0A1128] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Pengumuman Terbaru</h2>
@@ -16,9 +16,9 @@ export function Pengumuman() {
             Akses pengumuman terbaru di sini.
           </p>
         </Reveal>
-        <p className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 px-6 py-10 text-center text-slate-500 dark:border-white/10 dark:bg-[#12233d] dark:text-slate-300">
+        <p className="mt-8 rounded-2xl border border-slate-200 bg-[#E8EFFF] px-6 py-10 text-center text-slate-500 dark:border-white/10 dark:bg-[#1C3782] dark:text-slate-300">
           Belum ada pengumuman di sini. Pengumuman resmi ada di{" "}
-          <a href={OFFICIAL} target="_blank" rel="noreferrer" className="font-semibold text-[#2563eb]">
+          <a href={OFFICIAL} target="_blank" rel="noreferrer" className="font-semibold text-[#4379F2]">
             hstkab.go.id →
           </a>
         </p>
@@ -34,7 +34,7 @@ export function Agenda() {
   const [day, setDay] = useState(3);
   const days = Array.from({ length: 31 }, (_, i) => i + 1);
   return (
-    <section className="bg-slate-50 dark:bg-[#0f1f38] dark:text-white">
+    <section className="bg-[#E8EFFF] dark:bg-[#0A1128] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Jelajahi Agenda HST</h2>
@@ -48,7 +48,7 @@ export function Agenda() {
               key={t}
               onClick={() => setTab(t)}
               className={`rounded-full px-4 py-2 text-sm font-semibold ${
-                tab === t ? "bg-[#2563eb] text-white" : "border border-slate-300 dark:border-white/20"
+                tab === t ? "bg-[#4379F2] text-white" : "border border-slate-300 dark:border-white/20"
               }`}
             >
               {t}
@@ -56,14 +56,14 @@ export function Agenda() {
           ))}
         </div>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center dark:border-white/10 dark:bg-[#12233d]">
+          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center dark:border-white/10 dark:bg-[#1C3782]">
             <p className="text-lg font-bold">Belum ada agenda pada tanggal ini</p>
             <p className="mt-2 text-slate-500 dark:text-slate-300">
               Tidak ada agenda yang terjadwal untuk {day} Desember 2026
               ({tab}). Pilih tanggal lain di kalender.
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-6 dark:border-white/10 dark:bg-[#12233d]">
+          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-6 dark:border-white/10 dark:bg-[#1C3782]">
             <p className="font-bold">Kalender Agenda HST — Desember 2026</p>
             <div className="mt-4 grid grid-cols-7 gap-1 text-center text-sm">
               {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (
@@ -74,7 +74,7 @@ export function Agenda() {
                   key={d}
                   onClick={() => setDay(d)}
                   className={`rounded-full py-2 ${
-                    day === d ? "bg-[#2563eb] font-bold text-white" : "hover:bg-slate-100 dark:hover:bg-white/10"
+                    day === d ? "bg-[#4379F2] font-bold text-white" : "hover:bg-[#E8EFFF] dark:hover:bg-white/10"
                   }`}
                 >
                   {d}
@@ -98,7 +98,7 @@ export function InformasiPublik() {
     { label: "Portal HST", desc: "Portal resmi Pemkab HST", href: OFFICIAL },
   ];
   return (
-    <section className="bg-white dark:bg-[#0a1628] dark:text-white">
+    <section className="bg-white dark:bg-[#0A1128] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Akses Informasi Publik Seputar HST</h2>
@@ -120,7 +120,7 @@ export function InformasiPublik() {
                 href={t.href}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-2xl border border-slate-200 px-5 py-4 hover:border-[#2563eb] dark:border-white/10 dark:bg-[#12233d]"
+                className="rounded-2xl border border-slate-200 px-5 py-4 hover:border-[#4379F2] dark:border-white/10 dark:bg-[#1C3782]"
               >
                 <p className="font-bold">{t.label} →</p>
                 <p className="text-sm text-slate-500 dark:text-slate-300">{t.desc}</p>
@@ -142,7 +142,7 @@ export function Galeri() {
     { src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80&auto=format&fit=crop", title: "Kantor Pemerintahan, Barabai" },
   ];
   return (
-    <section className="bg-slate-50 dark:bg-[#0f1f38] dark:text-white">
+    <section className="bg-[#E8EFFF] dark:bg-[#0A1128] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Galeri & Foto Kegiatan</h2>
@@ -153,7 +153,7 @@ export function Galeri() {
         </Reveal>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {photos.map((p) => (
-            <figure key={p.title} className="overflow-hidden rounded-2xl bg-white dark:bg-[#12233d]">
+            <figure key={p.title} className="overflow-hidden rounded-2xl bg-white dark:bg-[#1C3782]">
               <img src={p.src} alt={p.title} className="h-56 w-full object-cover" loading="lazy" />
               <figcaption className="px-4 py-3 font-semibold">{p.title}</figcaption>
             </figure>
@@ -167,7 +167,7 @@ export function Galeri() {
 // Banner dashboard ala Jogja.
 export function DashboardBanner() {
   return (
-    <section className="relative overflow-hidden bg-[#0a1628] text-white">
+    <section className="relative overflow-hidden bg-[#0A1128] text-white">
       <img
         src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80&auto=format&fit=crop"
         alt=""
@@ -185,7 +185,7 @@ export function DashboardBanner() {
           href="https://opendata.hstkab.go.id"
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-block rounded-full bg-[#2563eb] px-6 py-3 font-bold text-white"
+          className="mt-6 inline-block rounded-full bg-[#4379F2] px-6 py-3 font-bold text-white"
         >
           LIHAT DASHBOARD
         </a>
@@ -199,7 +199,7 @@ export function DashboardBanner() {
 export function Kontak() {
   const [sent, setSent] = useState(false);
   return (
-    <section className="bg-white dark:bg-[#0a1628] dark:text-white">
+    <section className="bg-white dark:bg-[#0A1128] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Hubungi Kami</h2>
@@ -208,7 +208,7 @@ export function Kontak() {
           </p>
         </Reveal>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 px-6 py-6 dark:border-white/10 dark:bg-[#12233d]">
+          <div className="rounded-2xl border border-slate-200 px-6 py-6 dark:border-white/10 dark:bg-[#1C3782]">
             <p className="font-bold">Informasi Kontak</p>
             <p className="mt-3">
               Alamat: Jl. Perwira No. 1, Barabai Selatan, 71315
@@ -221,7 +221,7 @@ export function Kontak() {
               href="https://www.google.com/maps/search/?api=1&query=Jl.+Perwira+No.+1+Barabai+Hulu+Sungai+Tengah"
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-block font-semibold text-[#2563eb]"
+              className="mt-4 inline-block font-semibold text-[#4379F2]"
             >
               Lihat di Google Maps →
             </a>
@@ -231,13 +231,13 @@ export function Kontak() {
               e.preventDefault();
               setSent(true);
             }}
-            className="rounded-2xl border border-slate-200 px-6 py-6 dark:border-white/10 dark:bg-[#12233d]"
+            className="rounded-2xl border border-slate-200 px-6 py-6 dark:border-white/10 dark:bg-[#1C3782]"
           >
             <p className="font-bold">Masih punya pertanyaan?</p>
-            <input required placeholder="Nama Lengkap" className="mt-4 w-full rounded-xl border border-slate-300 px-4 py-3 dark:border-white/20 dark:bg-[#0a1628] dark:text-white" />
-            <input required type="email" placeholder="Alamat Email" className="mt-3 w-full rounded-xl border border-slate-300 px-4 py-3 dark:border-white/20 dark:bg-[#0a1628] dark:text-white" />
-            <textarea required placeholder="Pesan" rows={4} className="mt-3 w-full rounded-xl border border-slate-300 px-4 py-3 dark:border-white/20 dark:bg-[#0a1628] dark:text-white" />
-            <button type="submit" className="mt-4 rounded-full bg-[#2563eb] px-6 py-3 font-bold text-white">
+            <input required placeholder="Nama Lengkap" className="mt-4 w-full rounded-xl border border-slate-300 px-4 py-3 dark:border-white/20 dark:bg-[#0A1128] dark:text-white" />
+            <input required type="email" placeholder="Alamat Email" className="mt-3 w-full rounded-xl border border-slate-300 px-4 py-3 dark:border-white/20 dark:bg-[#0A1128] dark:text-white" />
+            <textarea required placeholder="Pesan" rows={4} className="mt-3 w-full rounded-xl border border-slate-300 px-4 py-3 dark:border-white/20 dark:bg-[#0A1128] dark:text-white" />
+            <button type="submit" className="mt-4 rounded-full bg-[#4379F2] px-6 py-3 font-bold text-white">
               Kirim Pesan
             </button>
             {sent && (
@@ -261,13 +261,13 @@ export function FloatingButtons() {
         href={OFFICIAL}
         target="_blank"
         rel="noreferrer"
-        className="rounded-full bg-[#dc2626] px-4 py-2 text-sm font-bold text-white shadow-lg"
+        className="rounded-full bg-[#4379F2] px-4 py-2 text-sm font-bold text-white shadow-lg"
       >
         Aduan Warga
       </a>
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="rounded-full bg-white px-4 py-2 text-sm font-bold text-[#0a1628] shadow-lg dark:bg-[#12233d] dark:text-white"
+        className="rounded-full bg-white px-4 py-2 text-sm font-bold text-[#0A1128] shadow-lg dark:bg-[#1C3782] dark:text-white"
       >
         ↑ Kembali ke atas
       </button>

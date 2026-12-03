@@ -17,7 +17,7 @@ function Icon({ code, size = 36 }: { code: number; size?: number }) {
         <ellipse cx="26" cy="26" rx="13" ry="8" fill="#94a3b8" />
       )}
       {rain && (
-        <g stroke="#3b82f6" strokeWidth="2.5" strokeLinecap="round">
+        <g stroke="#4379F2" strokeWidth="2.5" strokeLinecap="round">
           <line x1="18" y1="38" x2="16" y2="43" />
           <line x1="26" y1="38" x2="24" y2="43" />
           <line x1="34" y1="38" x2="32" y2="43" />
@@ -56,9 +56,9 @@ export default function WeatherWidget() {
   }, []);
 
   return (
-    <div className="bg-slate-100 pt-20 pb-4 dark:bg-[#0a1628]">
+    <div className="bg-[#E8EFFF] pt-20 pb-4 dark:bg-[#0A1128]">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-white px-6 py-4 text-[#0a1628] shadow-md dark:bg-[#12233d] dark:text-white">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-white px-6 py-4 text-[#0A1128] shadow-md dark:bg-[#1C3782] dark:text-white">
           {!data ? (
             <>
               <span className="h-6 w-24 animate-pulse rounded bg-slate-200" />

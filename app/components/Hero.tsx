@@ -7,7 +7,7 @@ import { heroPhoto, stats } from "../data/content";
 // resmi Pemkab HST saat tersedia.
 export default function Hero() {
   return (
-    <section id="beranda" className="relative min-h-screen overflow-hidden bg-[#0a1628] text-white">
+    <section id="beranda" className="relative min-h-screen overflow-hidden bg-[#0A1128] text-white">
       <motion.img
         src={heroPhoto}
         alt="Pegunungan Meratus, Kalimantan Selatan"
@@ -16,7 +16,7 @@ export default function Hero() {
         transition={{ duration: 1.2, ease: "easeOut" }}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-[#0a1628]/70" />
+      <div className="absolute inset-0 bg-[#0A1128]/70" />
       <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-4 py-24">
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -44,7 +44,7 @@ export default function Hero() {
           kecamatan, 161 desa dan 8 kelurahan.
         </motion.p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <a href="#layanan" className="rounded-full bg-[#2563eb] px-7 py-3 font-semibold">
+          <a href="#layanan" className="rounded-full bg-[#4379F2] px-7 py-3 font-semibold">
             Lihat Layanan
           </a>
           <a href="#berita" className="rounded-full border border-white/60 px-7 py-3 font-semibold">

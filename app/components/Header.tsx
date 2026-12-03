@@ -108,15 +108,15 @@ export default function Header() {
       transition={{ duration: 0.4, ease: "easeOut" }}
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         dark
-          ? "bg-[#0a1628]/80 text-white shadow-lg shadow-black/40 backdrop-blur-xl border-b border-white/15"
+          ? "bg-[#0A1128]/80 text-white shadow-lg shadow-black/40 backdrop-blur-xl border-b border-white/15"
           : scrolled
-            ? "bg-white/70 text-[#0a1628] shadow-lg shadow-black/5 backdrop-blur-xl border-b border-white/40"
+            ? "bg-white/70 text-[#0A1128] shadow-lg shadow-black/5 backdrop-blur-xl border-b border-white/40"
             : "bg-black/20 text-white backdrop-blur-md border-b border-white/10"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <a href="#beranda" className="flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#0a1628]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#0A1128]">
             HST
           </span>
           <span className="leading-tight">
@@ -148,7 +148,7 @@ export default function Header() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 rounded-2xl bg-white p-3 text-[#0a1628] shadow-xl dark:bg-[#12233d] dark:text-white"
+                      className="absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 rounded-2xl bg-white p-3 text-[#0A1128] shadow-xl dark:bg-[#1C3782] dark:text-white"
                     >
                       <div className="grid grid-cols-1 gap-1">
                         {m.items.map((it) => (
@@ -157,7 +157,7 @@ export default function Header() {
                             href={it.href}
                             target={it.href.startsWith("http") ? "_blank" : undefined}
                             rel="noreferrer"
-                            className="rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-white/10"
+                            className="rounded-xl px-3 py-2 hover:bg-[#E8EFFF] dark:hover:bg-white/10"
                           >
                             {it.label}
                           </a>
@@ -171,7 +171,7 @@ export default function Header() {
               <a
                 key={m.label}
                 href={m.href}
-                className="border-b-2 border-[#2563eb] py-2 font-bold text-[#2563eb] dark:text-sky-400"
+                className="border-b-2 border-[#4379F2] py-2 font-bold text-[#4379F2] dark:text-sky-400"
               >
                 {m.label}
               </a>
@@ -184,17 +184,17 @@ export default function Header() {
             onClick={toggleDark}
             aria-label="Ubah mode tampilan"
             className={`flex h-8 w-14 items-center rounded-full border px-1 transition-colors ${
-              dark ? "justify-end bg-[#2563eb] border-[#2563eb]" : "justify-start bg-slate-200 border-slate-300"
+              dark ? "justify-end bg-[#4379F2] border-[#4379F2]" : "justify-start bg-slate-200 border-slate-300"
             }`}
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs text-[#0a1628]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs text-[#0A1128]">
               {dark ? "☀" : "☾"}
             </span>
           </button>
           <button
             aria-label="Ubah ke Bahasa Inggris"
             className={`hidden rounded-full border px-3 py-1.5 text-sm font-semibold sm:inline-block ${
-              dark || !scrolled ? "border-white/40 text-white" : "border-slate-300 text-[#0a1628]"
+              dark || !scrolled ? "border-white/40 text-white" : "border-slate-300 text-[#0A1128]"
             }`}
           >
             🌐 ID
@@ -203,7 +203,7 @@ export default function Header() {
             href={OFFICIAL}
             target="_blank"
             rel="noreferrer"
-            className="hidden rounded-full bg-[#2563eb] px-5 py-2 text-sm font-semibold text-white sm:inline-block"
+            className="hidden rounded-full bg-[#4379F2] px-5 py-2 text-sm font-semibold text-white sm:inline-block"
           >
             Masuk →
           </a>
@@ -224,7 +224,7 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden bg-white text-[#0a1628] dark:bg-[#0a1628] dark:text-white lg:hidden"
+            className="overflow-hidden bg-white text-[#0A1128] dark:bg-[#0A1128] dark:text-white lg:hidden"
           >
             <div className="flex flex-col px-4 pb-4">
               {menus.map((m) => (

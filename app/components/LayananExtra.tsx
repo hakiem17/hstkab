@@ -28,7 +28,7 @@ export function LayananGrid() {
     t.label.toLowerCase().includes(q.toLowerCase())
   );
   return (
-    <section className="bg-slate-50 dark:bg-[#0f1f38] dark:text-white">
+    <section className="bg-[#E8EFFF] dark:bg-[#0A1128] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Layanan Pemkab HST</h2>
@@ -40,7 +40,7 @@ export function LayananGrid() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Cari layanan, contoh: Open Data"
-          className="mt-6 w-full max-w-md rounded-full border border-slate-300 bg-white px-5 py-3 dark:border-white/20 dark:bg-[#12233d] dark:text-white"
+          className="mt-6 w-full max-w-md rounded-full border border-slate-300 bg-white px-5 py-3 dark:border-white/20 dark:bg-[#1C3782] dark:text-white"
         />
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
           {filtered.map((t) => (
@@ -49,7 +49,7 @@ export function LayananGrid() {
               href={t.href}
               target="_blank"
               rel="noreferrer"
-              className="rounded-2xl border border-slate-200 bg-white px-4 py-6 text-center font-semibold hover:border-[#2563eb] dark:border-white/10 dark:bg-[#12233d]"
+              className="rounded-2xl border border-slate-200 bg-white px-4 py-6 text-center font-semibold hover:border-[#4379F2] dark:border-white/10 dark:bg-[#1C3782]"
             >
               {t.label}
             </a>
@@ -69,7 +69,7 @@ export function LayananGrid() {
 // jadi tampilkan keadaan kosong dengan tautan ke situs resmi.
 export function Umkm() {
   return (
-    <section className="bg-white dark:bg-[#0a1628] dark:text-white">
+    <section className="bg-white dark:bg-[#0A1128] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Produk UMKM HST</h2>
@@ -77,10 +77,10 @@ export function Umkm() {
             Dukung produk lokal UMKM Hulu Sungai Tengah.
           </p>
         </Reveal>
-        <p className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 px-6 py-10 text-center text-slate-500 dark:border-white/10 dark:bg-[#12233d] dark:text-slate-300">
+        <p className="mt-8 rounded-2xl border border-slate-200 bg-[#E8EFFF] px-6 py-10 text-center text-slate-500 dark:border-white/10 dark:bg-[#1C3782] dark:text-slate-300">
           Belum ada data produk UMKM di sini. Produk akan tampil setelah
           datanya tersedia dari OPD terkait.{" "}
-          <a href="https://hstkab.go.id" target="_blank" rel="noreferrer" className="font-semibold text-[#2563eb]">
+          <a href="https://hstkab.go.id" target="_blank" rel="noreferrer" className="font-semibold text-[#4379F2]">
             Lihat di situs resmi →
           </a>
         </p>
@@ -93,7 +93,7 @@ export function Umkm() {
 // jadi banner ini mengajak membuka Portal HST dari ponsel.
 export function AppBanner() {
   return (
-    <section className="bg-[#7f1d1d] text-white">
+    <section className="bg-[#1C3782] text-white">
       <div className="mx-auto max-w-6xl px-4 py-14 text-center">
         <h2 className="text-3xl font-bold">
           Akses Portal HST kapan saja, dari ponsel Anda
@@ -106,7 +106,7 @@ export function AppBanner() {
           href="https://hstkab.go.id"
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-block rounded-full bg-white px-6 py-3 font-bold text-[#7f1d1d]"
+          className="mt-6 inline-block rounded-full bg-white px-6 py-3 font-bold text-[#1C3782]"
         >
           Buka Portal HST →
         </a>

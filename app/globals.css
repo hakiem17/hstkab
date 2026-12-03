@@ -3,12 +3,15 @@
 /* Dark mode asli: class .dark di <html>, bukan hanya prefers-color-scheme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Warna dasar Konsep No. 1: navy sangat gelap, putih, satu biru aksen.
+/* Palet Royal Sapphire (Corporate Authority):
+   #0A1128 Midnight Navy, #1C3782 Sapphire Blue,
+   #4379F2 Electric Royal, #E8EFFF Soft Powder.
    Warna solid saja, tanpa gradien ramai. */
 @theme {
-  --color-navy: #0a1628;
-  --color-navy-light: #12233d;
-  --color-accent: #2563eb;
+  --color-navy: #0A1128;
+  --color-navy-light: #1C3782;
+  --color-accent: #4379F2;
+  --color-powder: #E8EFFF;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -18,11 +21,11 @@ html {
 
 body {
   background-color: #ffffff;
-  color: #0a1628;
+  color: #0A1128;
   font-family: var(--font-sans);
 }
 
 .dark body {
-  background-color: #0a1628;
+  background-color: #0A1128;
   color: #ffffff;
 }
