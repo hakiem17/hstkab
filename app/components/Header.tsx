@@ -109,14 +109,14 @@ export default function Header() {
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         dark
           ? "bg-[#0A1128]/80 text-white shadow-lg shadow-black/40 backdrop-blur-xl border-b border-white/15"
-          : scrolled
-            ? "bg-white/70 text-[#0A1128] shadow-lg shadow-black/5 backdrop-blur-xl border-b border-white/40"
-            : "bg-black/20 text-white backdrop-blur-md border-b border-white/10"
+          : `bg-white/80 text-[#0A1128] backdrop-blur-xl border-b border-white/40 ${
+              scrolled ? "shadow-lg shadow-black/5" : ""
+            }`
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <a href="#beranda" className="flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#0A1128]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0A1128] text-sm font-bold text-white dark:bg-white dark:text-[#0A1128]">
             HST
           </span>
           <span className="leading-tight">
@@ -194,7 +194,7 @@ export default function Header() {
           <button
             aria-label="Ubah ke Bahasa Inggris"
             className={`hidden rounded-full border px-3 py-1.5 text-sm font-semibold sm:inline-block ${
-              dark || !scrolled ? "border-white/40 text-white" : "border-slate-300 text-[#0A1128]"
+              dark ? "border-white/40 text-white" : "border-slate-300 text-[#0A1128]"
             }`}
           >
             🌐 ID
@@ -210,7 +210,9 @@ export default function Header() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Buka menu"
-            className="rounded-full border border-white/40 px-3 py-1.5 text-sm font-semibold lg:hidden"
+            className={`rounded-full border px-3 py-1.5 text-sm font-semibold lg:hidden ${
+              dark ? "border-white/40 text-white" : "border-slate-300 text-[#0A1128]"
+            }`}
           >
             Menu
           </button>
