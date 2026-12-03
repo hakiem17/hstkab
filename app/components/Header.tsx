@@ -129,13 +129,13 @@ export default function Header() {
         transition={{ duration: 0.4, ease: "easeOut" }}
         className={`w-[94%] rounded-[20px] shadow-lg backdrop-blur-xl sm:w-[88%] lg:w-[78%] lg:max-w-[1500px] ${
           dark
-            ? "bg-[#0A0F0D]/90 text-white shadow-black/40"
-            : "bg-white/90 text-[#0A0F0D] shadow-black/10"
+            ? "bg-navy/90 text-white shadow-black/40"
+            : "bg-white/90 text-navy shadow-black/10"
         }`}
       >
         <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-6">
           <a href="#beranda" className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0A0F0D] text-sm font-bold text-white dark:bg-white dark:text-[#0A0F0D]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white dark:bg-white dark:text-navy">
               HST
             </span>
             <span className="leading-tight">
@@ -167,7 +167,7 @@ export default function Header() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 rounded-2xl bg-white p-3 text-[#0A0F0D] shadow-xl dark:bg-[#1B2D24] dark:text-white"
+                        className="absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 rounded-2xl bg-white p-3 text-navy shadow-xl dark:bg-navy-light dark:text-white"
                       >
                         <div className="grid grid-cols-1 gap-1">
                           {m.items.map((it) => (
@@ -176,7 +176,7 @@ export default function Header() {
                               href={it.href}
                               target={it.href.startsWith("http") ? "_blank" : undefined}
                               rel="noreferrer"
-                              className="rounded-xl px-3 py-2 hover:bg-[#F4FCE3] dark:hover:bg-white/10"
+                              className="rounded-xl px-3 py-2 hover:bg-powder dark:hover:bg-white/10"
                             >
                               {it.label}
                             </a>
@@ -190,7 +190,7 @@ export default function Header() {
                 <a
                   key={m.label}
                   href={m.href}
-                  className="border-b-2 border-[#A3E635] py-2 font-bold text-[#1B2D24] dark:text-[#A3E635]"
+                  className="border-b-2 border-accent py-2 font-bold text-accent dark:text-sky-400"
                 >
                   {m.label}
                 </a>
@@ -203,17 +203,17 @@ export default function Header() {
               onClick={toggleDark}
               aria-label="Ubah mode tampilan"
               className={`flex h-8 w-14 items-center rounded-full border px-1 transition-colors ${
-                dark ? "justify-end bg-[#A3E635] border-[#A3E635]" : "justify-start bg-slate-200 border-slate-300"
+                dark ? "justify-end bg-accent border-accent" : "justify-start bg-slate-200 border-slate-300"
               }`}
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs text-[#0A0F0D]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs text-navy">
                 {dark ? "☀" : "☾"}
               </span>
             </button>
             <button
               aria-label="Ubah ke Bahasa Inggris"
               className={`hidden rounded-full border px-3 py-1.5 text-sm font-semibold sm:inline-block ${
-                dark ? "border-white/40 text-white" : "border-slate-300 text-[#0A0F0D]"
+                dark ? "border-white/40 text-white" : "border-slate-300 text-navy"
               }`}
             >
               🌐 ID
@@ -222,7 +222,7 @@ export default function Header() {
               href={OFFICIAL}
               target="_blank"
               rel="noreferrer"
-              className="hidden rounded-full bg-[#A3E635] px-5 py-2 text-sm font-semibold text-[#0A0F0D] sm:inline-block"
+              className="hidden rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white sm:inline-block"
             >
               Masuk →
             </a>
@@ -230,7 +230,7 @@ export default function Header() {
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Buka menu"
               className={`rounded-full border px-3 py-1.5 text-sm font-semibold lg:hidden ${
-                dark ? "border-white/40 text-white" : "border-slate-300 text-[#0A0F0D]"
+                dark ? "border-white/40 text-white" : "border-slate-300 text-navy"
               }`}
             >
               Menu
@@ -245,7 +245,7 @@ export default function Header() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden rounded-b-[20px] bg-white text-[#0A0F0D] dark:bg-[#0A0F0D] dark:text-white lg:hidden"
+              className="overflow-hidden rounded-b-[20px] bg-white text-navy dark:bg-navy dark:text-white lg:hidden"
             >
               <div className="flex flex-col px-4 pb-4">
                 {menus.map((m) => (
@@ -272,7 +272,7 @@ export default function Header() {
 
       <div
         className={`flex w-[94%] items-center gap-2 rounded-[20px] px-4 py-2 text-sm font-semibold shadow-md backdrop-blur-xl sm:w-[88%] lg:w-[78%] lg:max-w-[1500px] ${
-          dark ? "bg-[#0A0F0D]/90 text-white" : "bg-white/90 text-[#dc2626]"
+          dark ? "bg-navy/90 text-white" : "bg-white/90 text-[#dc2626]"
         }`}
       >
         <span aria-hidden="true">📢</span>
