@@ -1,4 +1,5 @@
 import Header from "./components/Header";
+import WeatherWidget from "./components/WeatherWidget";
 import Hero from "./components/Hero";
 import Berita from "./components/Berita";
 import Programs from "./components/Programs";
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <main>
       <Header />
+      <WeatherWidget />
       <Hero />
       <Berita />
       <Programs />
