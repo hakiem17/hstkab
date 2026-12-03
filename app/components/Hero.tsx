@@ -1,77 +1,212 @@
 "use client";
-import { motion } from "motion/react";
-import { heroPhoto, stats } from "../data/content";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 
-// Hero full-screen ala Jakarta Smart City: foto penuh, judul sangat besar,
-// ruang gelap yang lega. Foto ilustrasi pegunungan — ganti dengan foto
-// resmi Pemkab HST saat tersedia.
+// Hero ala https://www.jogjaprov.go.id/ : dua kolom di atas latar
+// terang, teks rata kiri. Kiri: judul besar dua baris, subjudul,
+// kotak cari layanan, dan baris Layanan Populer yang berjalan.
+// Kanan: carousel 4 slide yang berganti sendiri tiap 7 detik,
+// dengan panah dan dot. Tanpa foto full-screen, tanpa video.
+const popular = [
+  { label: "Open Data HST", href: "https://opendata.hstkab.go.id" },
+  { label: "SIKENTAS", href: "https://sikentas.hstkab.go.id/" },
+  { label: "Portal HST", href: "https://hstkab.go.id" },
+  { label: "MCP Server", href: "https://opendata.hstkab.go.id" },
+  { label: "Kesehatan", href: "https://hstkab.go.id" },
+  { label: "Pendidikan", href: "https://hstkab.go.id" },
+  { label: "Sosial", href: "https://hstkab.go.id" },
+  { label: "Kependudukan", href: "https://hstkab.go.id" },
+  { label: "Pemerintahan", href: "https://hstkab.go.id" },
+  { label: "Layanan Satu Data", href: "https://opendata.hstkab.go.id" },
+  { label: "E-Lapor", href: "https://hstkab.go.id" },
+  { label: "Dokumen Publik", href: "https://hstkab.go.id" },
+  { label: "Profil Pemimpin Daerah", href: "https://hstkab.go.id" },
+  { label: "Agenda", href: "https://hstkab.go.id" },
+  { label: "PPID", href: "https://hstkab.go.id" },
+];
+
+const slides = [
+  {
+    title: "Wujudkan HST Lebih Baik Bersama E-Lapor",
+    desc: "Platform pengaduan digital yang cepat, transparan, dan terpercaya untuk masyarakat Hulu Sungai Tengah.",
+    badge: "Aduan Anda, Perubahan untuk Kita Semua!",
+    img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80&auto=format&fit=crop",
+    alt: "Pegunungan Meratus, Barabai — foto ilustrasi",
+    href: "https://hstkab.go.id",
+  },
+  {
+    title: "SIKENTAS — Layanan untuk Setiap Kehidupan Anda",
+    desc: "Sistem Kendali Pengentasan Kemiskinan berbasis DTSEN, dikelola DiskominfoSP sebagai Walidata.",
+    badge: "Untuk Setiap Tahap Kehidupan",
+    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80&auto=format&fit=crop",
+    alt: "Dashboard data — foto ilustrasi",
+    href: "https://sikentas.hstkab.go.id/",
+  },
+  {
+    title: "Open Data HST",
+    desc: "301 dataset dari 34 instansi, dengan 6 MCP Tools untuk akses data terbuka.",
+    badge: "Mudah Diakses Kapan Saja",
+    img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=80&auto=format&fit=crop",
+    alt: "Hutan Meratus — foto ilustrasi",
+    href: "https://opendata.hstkab.go.id",
+  },
+  {
+    title: "Bumi Murakata",
+    desc: "Barabai, Kalimantan Selatan. Di kaki Pegunungan Meratus, 11 kecamatan, 161 desa dan 8 kelurahan.",
+    badge: "Selamat Datang di Bumi Murakata",
+    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=80&auto=format&fit=crop",
+    alt: "Kantor pemerintahan — foto ilustrasi",
+    href: "https://hstkab.go.id",
+  },
+];
+
 export default function Hero() {
+  const [q, setQ] = useState("");
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setSlide((s) => (s + 1) % slides.length), 7000);
+    return () => clearInterval(t);
+  }, []);
+
+  const filtered = popular.filter((p) =>
+    p.label.toLowerCase().includes(q.toLowerCase())
+  );
+
   return (
-    <section id="beranda" className="relative min-h-screen overflow-hidden bg-[#0A1128] text-white">
-      <motion.img
-        src={heroPhoto}
-        alt="Pegunungan Meratus, Kalimantan Selatan"
-        initial={{ scale: 1.08 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <div className="absolute inset-0 bg-[#0A1128]/70" />
-      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-4 py-24">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-400"
-        >
-          Pemerintah Kabupaten Hulu Sungai Tengah
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut", delay: 0.05 }}
-          className="mt-6 max-w-4xl text-6xl font-bold leading-[1.05] md:text-7xl"
-        >
-          Selamat Datang di Bumi Murakata
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
-          className="mt-6 max-w-2xl text-xl text-slate-200"
-        >
-          Barabai, Kalimantan Selatan. Di kaki Pegunungan Meratus, 11
-          kecamatan, 161 desa dan 8 kelurahan.
-        </motion.p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <a href="#layanan" className="rounded-full bg-[#4379F2] px-7 py-3 font-semibold">
-            Lihat Layanan
-          </a>
-          <a href="#berita" className="rounded-full border border-white/60 px-7 py-3 font-semibold">
-            Berita Resmi
-          </a>
-        </div>
-        <div className="mt-16 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 md:grid-cols-4">
-          {stats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.15 + Math.min(i * 0.05, 0.15) }}
+    <section id="beranda" className="bg-[#E8EFFF] pt-16 text-[#0A1128] dark:bg-[#0A1128] dark:text-white">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 md:items-center">
+        <div>
+          <h1 className="text-6xl font-bold leading-[1.05] md:text-7xl">
+            Layanan
+            <br />
+            <span className="text-[#4379F2]">Publik</span>
+          </h1>
+          <p className="mt-5 max-w-md text-lg">
+            Selamat Datang, Dapatkan layanan publik untuk memenuhi kebutuhan
+            masyarakat Hulu Sungai Tengah dengan mudah.
+          </p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("layanan")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="mt-6 flex max-w-md items-center rounded-full bg-white p-1.5 shadow-md dark:bg-[#1C3782]"
+          >
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Telusuri layanan di sini..."
+              className="w-full bg-transparent px-4 py-2 outline-none dark:text-white dark:placeholder:text-slate-300"
+            />
+            <button
+              type="submit"
+              disabled={!q}
+              aria-label="Cari layanan"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#4379F2] text-lg font-bold text-white disabled:opacity-40"
             >
-              <p className="text-4xl font-bold">{s.value}</p>
-              <p className="mt-1 text-sm text-slate-300">{s.label}</p>
-            </motion.div>
-          ))}
+              ⌕
+            </button>
+          </form>
+          {q && (
+            <div className="mt-3 flex max-w-md flex-wrap gap-2">
+              {filtered.map((p) => (
+                <a
+                  key={p.label}
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#1C3782] shadow dark:bg-[#1C3782] dark:text-white"
+                >
+                  {p.label} ↗
+                </a>
+              ))}
+              {filtered.length === 0 && (
+                <p className="text-sm text-slate-500">
+                  Tidak ada layanan yang cocok.
+                </p>
+              )}
+            </div>
+          )}
+          <p className="mt-8 font-bold">Layanan Populer</p>
+          <div className="relative mt-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+            <div className="flex w-max animate-[marquee_30s_linear_infinite] gap-2">
+              {[...popular, ...popular].map((p, i) => (
+                <a
+                  key={`${p.label}-${i}`}
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-[#1C3782] shadow dark:bg-[#1C3782] dark:text-white"
+                >
+                  {p.label} ↗
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
-        <motion.a
-          href="#berita"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="mt-12 inline-block w-fit text-sm font-semibold text-slate-300"
-        >
-          Gulir ke bawah ↓
-        </motion.a>
+
+        <div className="relative h-[420px] overflow-hidden rounded-3xl shadow-xl md:h-[520px]">
+          <AnimatePresence mode="wait">
+            <motion.a
+              key={slide}
+              href={slides[slide].href}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="absolute inset-0 block"
+            >
+              <img
+                src={slides[slide].img}
+                alt={slides[slide].alt}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[#0A1128]/55" />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <span className="inline-block rounded-full bg-[#4379F2] px-3 py-1 text-xs font-bold">
+                  {slides[slide].badge}
+                </span>
+                <h2 className="mt-3 text-2xl font-bold leading-snug md:text-3xl">
+                  {slides[slide].title}
+                </h2>
+                <p className="mt-2 max-w-lg text-white/85">
+                  {slides[slide].desc}
+                </p>
+              </div>
+            </motion.a>
+          </AnimatePresence>
+          <button
+            onClick={() => setSlide((slide - 1 + slides.length) % slides.length)}
+            aria-label="Slide sebelumnya"
+            className="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-xl font-bold text-[#0A1128]"
+          >
+            ‹
+          </button>
+          <button
+            onClick={() => setSlide((slide + 1) % slides.length)}
+            aria-label="Slide berikutnya"
+            className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-xl font-bold text-[#0A1128]"
+          >
+            ›
+          </button>
+          <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setSlide(i)}
+                aria-label={`Ke slide ${i + 1}`}
+                className={`h-2.5 rounded-full transition-all ${
+                  i === slide ? "w-8 bg-white" : "w-2.5 bg-white/60"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

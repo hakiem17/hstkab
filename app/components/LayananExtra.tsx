@@ -28,7 +28,7 @@ export function LayananGrid() {
     t.label.toLowerCase().includes(q.toLowerCase())
   );
   return (
-    <section className="bg-[#E8EFFF] dark:bg-[#0A1128] dark:text-white">
+    <section id="layanan" className="bg-[#E8EFFF] dark:bg-[#0A1128] dark:text-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
           <h2 className="text-4xl font-bold">Layanan Pemkab HST</h2>
