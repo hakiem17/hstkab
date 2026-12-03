@@ -75,7 +75,7 @@ export default function Hero() {
 
   return (
     <section id="beranda" className="bg-[#E8EFFF] pt-16 text-[#0A1128] dark:bg-[#0A1128] dark:text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 md:items-center">
+      <div className="mx-auto grid w-[94%] gap-10 px-4 py-14 sm:w-[88%] md:grid-cols-2 md:items-center lg:w-[78%] lg:max-w-[1500px] lg:px-6">
         <div>
           <h1 className="text-6xl font-bold leading-[1.05] md:text-7xl">
             Layanan
