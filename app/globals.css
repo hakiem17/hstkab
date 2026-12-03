@@ -7,12 +7,13 @@
    palet didefinisikan SEKALI di @theme di bawah ini, komponen
    memakai token navy / navy-light / accent / powder.
    #0A1128 Midnight Navy, #1C3782 Sapphire Blue,
-   #4379F2 Electric Royal, #E8EFFF Soft Powder. */
+   #4379F2 Electric Royal, #D9E4FF Powder (dulu #E8EFFF Soft Powder,
+   diganti 2026-12-03 karena terlalu pucat). */
 @theme {
   --color-navy: #0A1128;
   --color-navy-light: #1C3782;
   --color-accent: #4379F2;
-  --color-powder: #E8EFFF;
+  --color-powder: #D9E4FF;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
