@@ -2,11 +2,11 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
-// Hero ala https://www.jogjaprov.go.id/ : dua kolom di atas latar
-// terang, teks rata kiri. Kiri: judul besar dua baris, subjudul,
-// kotak cari layanan, dan baris Layanan Populer yang berjalan.
-// Kanan: carousel 4 slide yang berganti sendiri tiap 7 detik,
-// dengan panah dan dot. Tanpa foto full-screen, tanpa video.
+// Hero ala https://www.jogjaprov.go.id/ : dua kolom, teks rata kiri.
+// Kiri: judul besar dua baris, subjudul, kotak cari layanan, dan
+// baris Layanan Populer yang berjalan. Kanan: carousel 4 slide
+// yang berganti sendiri tiap 7 detik, dengan panah dan dot.
+// Latar diputar dari palet yang ada: sekarang navy (dulu powder).
 const popular = [
   { label: "Open Data HST", href: "https://opendata.hstkab.go.id" },
   { label: "SIKENTAS", href: "https://sikentas.hstkab.go.id/" },
@@ -74,15 +74,15 @@ export default function Hero() {
   );
 
   return (
-    <section id="beranda" className="bg-powder pt-16 text-navy dark:bg-navy dark:text-white">
+    <section id="beranda" className="bg-navy pt-16 text-white">
       <div className="mx-auto grid w-[94%] gap-10 px-4 py-14 sm:w-[88%] md:grid-cols-2 md:items-center lg:w-[78%] lg:max-w-[1500px] lg:px-6">
         <div>
           <h1 className="text-6xl font-bold leading-[1.05] md:text-7xl">
             Layanan
             <br />
-            <span className="text-accent dark:text-sky-400">Publik</span>
+            <span className="text-sky-400">Publik</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg">
+          <p className="mt-5 max-w-md text-lg text-white/85">
             Selamat Datang, Dapatkan layanan publik untuk memenuhi kebutuhan
             masyarakat Hulu Sungai Tengah dengan mudah.
           </p>
@@ -93,13 +93,13 @@ export default function Hero() {
                 .getElementById("layanan")
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="mt-6 flex max-w-md items-center rounded-full bg-white p-1.5 shadow-md dark:bg-navy-light"
+            className="mt-6 flex max-w-md items-center rounded-full bg-white p-1.5 shadow-md"
           >
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Telusuri layanan di sini..."
-              className="w-full bg-transparent px-4 py-2 outline-none dark:text-white dark:placeholder:text-slate-300"
+              className="w-full bg-transparent px-4 py-2 text-navy outline-none placeholder:text-slate-400"
             />
             <button
               type="submit"
@@ -124,7 +124,7 @@ export default function Hero() {
                 </a>
               ))}
               {filtered.length === 0 && (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-white/70">
                   Tidak ada layanan yang cocok.
                 </p>
               )}
