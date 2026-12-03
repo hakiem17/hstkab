@@ -56,7 +56,7 @@ export default function WeatherWidget() {
   }, []);
 
   return (
-    <div className="bg-[#E8EFFF] pt-20 pb-4 dark:bg-[#0A1128]">
+    <div className="bg-[#E8EFFF] pt-36 pb-4 dark:bg-[#0A1128]">
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-white px-6 py-4 text-[#0A1128] shadow-md dark:bg-[#1C3782] dark:text-white">
           {!data ? (
